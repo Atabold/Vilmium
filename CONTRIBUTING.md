@@ -4,4 +4,6 @@ Use this fork's Issues tab for reproducible, non-sensitive problems. Include the
 
 Do not post browsing history, personal URLs, backups, logs, screenshots containing account details or security-sensitive reports. For private concerns contact Atabold at <spotting-framing31@bravealias.com>. Upstream Vimium maintainers do not provide support for this fork.
 
+For vulnerabilities, follow the private reporting instructions in the [security policy](SECURITY.md).
+
 Keep patches focused. Run the package command in the [README](README.md), load the extracted ZIP in a clean profile and describe what you tested.
