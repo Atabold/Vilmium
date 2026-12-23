@@ -1,8 +1,17 @@
 # Vilmium
 
+![Animated Vilmium 2.0 demo showing the shortcut panel, appearance controls, and language options](assets/vilmium-2.0-demo.gif)
+
 Browse by keyboard. Press **f** to label links, then type a label to follow it. Double-tap **left Alt** to see your shortcuts, change a binding or leave a key to the site.
 
 Vilmium is a free, independent fork of [Vimium](https://github.com/philc/vimium) 2.4.2. The keyboard panel, local settings and appearance controls are part of this fork. See [contributors](CREDITS), the [MIT license](MIT-LICENSE.txt) and [privacy policy](PRIVACY.md).
+
+## What's new in Vilmium 2.0
+
+- 🌐 **14 interface languages.** Switch languages from the shortcut panel or Options.
+- ⌨️ **Redesigned shortcut panel.** Search commands, remap keys, and spot shortcut conflicts in one place.
+- 🎨 **Custom appearance.** Preview changes to themes, accent colors, typefaces, and link hints as you make them.
+- 🎛️ **Per-site controls.** Turn shortcuts off for a site or let the page handle selected keys.
 
 ## Try the GitHub beta
 
@@ -18,7 +27,7 @@ Vilmium is a free, independent fork of [Vimium](https://github.com/philc/vimium)
 | Alt+X | Find a command, including commands without a shortcut |
 | Esc | Cancel the current action |
 
-Open Options from the extension icon for language, appearance and settings. The interface supports 14 languages. Detailed command notes are in English. Disable shortcuts for a site from the panel. This leaves the panel accessible. Restrict site access in Chrome to prevent injection.
+Open Options from the extension icon for language, appearance and settings. Detailed command notes are in English. The shortcut panel stays accessible when you turn shortcuts off for a site. Restrict site access in Chrome to prevent injection.
 
 Chrome protects its internal pages, the Web Store and other extensions. The panel may be unavailable in the built-in PDF viewer or in a frame rewritten after load. Modifier shortcuts can conflict with site keys and keyboard layouts. Test on a spare profile before relying on them.
 
