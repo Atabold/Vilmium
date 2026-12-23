@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Vilmium shortcuts</title>
+    <meta name="color-scheme" content="light dark">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="../content_scripts/vimium.css" />
+    <link rel="stylesheet" type="text/css" href="./ui_tokens.css" />
+    <link rel="stylesheet" type="text/css" href="./help_dialog_page.css" />
+
+    <script src="help_dialog_page.js" type="module"></script>
+  </head>
+
+  <body>
+    <!-- The shortcut panel. Opened by double-tapping Alt (or the showHelp command). Text comes from
+         i18n/<language>.json via the data-i18n attributes; the English here is only a fallback. -->
+    <div id="container">
+      <div id="dialog" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <aside id="panel-aside">
+          <div class="aside-head">
+            <h1 id="panel-title" data-i18n="p.title">Shortcuts</h1>
+            <p id="panel-count"></p>
+          </div>
+
+          <!-- On/off for the current site, plus keys to leave to it. Hidden on non-web pages. -->
+          <section id="site-control" hidden>
+            <label class="switch-row">
+              <span id="site-label"></span>
+              <input type="checkbox" id="site-toggle" role="switch">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <!-- One chip per key the site keeps; "+" records another one (any key, also Alt+T). -->
+            <div class="pass-keys">
+              <span id="pass-keys-label" data-i18n="p.site.passKeys">Keys left to the site</span>
+              <div id="site-pass-keys" role="group" aria-labelledby="pass-keys-label"></div>
+            </div>
+          </section>
+
+          <div id="trigger-art" aria-hidden="true">
+            <kbd class="keycap big"></kbd>
+            <kbd class="keycap big"></kbd>
+          </div>
+          <p id="trigger-caption"></p>
+
+          <div class="aside-settings">
+            <div class="setting">
+              <span class="setting-label" id="theme-label" data-i18n="p.theme">Theme</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="theme-label">
+                <button type="button" role="radio" data-theme-choice="system" data-i18n="p.theme.system">System</button>
+                <button type="button" role="radio" data-theme-choice="light" data-i18n="p.theme.light">Light</button>
+                <button type="button" role="radio" data-theme-choice="dark" data-i18n="p.theme.dark">Dark</button>
+              </div>
+            </div>
+
+            <div class="setting">
+              <span class="setting-label" id="accent-label" data-i18n="p.accent">Accent</span>
+              <div id="swatches" role="radiogroup" aria-labelledby="accent-label">
+                <label class="swatch swatch-custom" data-i18n-title="p.accent.custom">
+                  <input type="color" id="accent-custom" data-i18n-aria-label="p.accent.custom">
+                </label>
+              </div>
+            </div>
+
+            <div class="setting">
+              <span class="setting-label" id="trigger-label" data-i18n="p.trigger">Open this panel with</span>
+              <div class="select-row">
+                <span class="select-wrap">
+                  <select id="trigger-select" aria-labelledby="trigger-label"></select>
+                </span>
+                <button type="button" id="trigger-reset" class="text-button" data-i18n="p.trigger.reset">Reset</button>
+              </div>
+            </div>
+
+            <div class="aside-footer">
+              <a id="options-page" href="#" data-i18n="p.allSettings">All settings</a>
+              <!-- Compact language menu: globe + language code. The native <select> sits on top of
+                   it, invisible, so it opens the browser's own menu. -->
+              <label class="language-button" data-i18n-title="lang.label">
+                <svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9M12 3C9.4 5.6 8.1 8.6 8.1 12s1.3 6.4 3.9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span id="language-code" aria-hidden="true"></span>
+                <select id="language-select" data-i18n-aria-label="lang.label"></select>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <section id="panel-main">
+          <header id="panel-header">
+            <div id="search-bar">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.75" fill="none" stroke="currentColor" stroke-width="1.7" />
+                <path d="M15.6 15.6 L20.5 20.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+              <input
+                id="search"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                data-i18n-placeholder="p.search"
+                data-i18n-aria-label="p.search"
+              >
+              <button type="button" id="search-clear" class="clear-button" hidden data-i18n-aria-label="p.clear" data-i18n-title="p.clear">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path d="M7 7 L17 17 M17 7 L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+            <button type="button" id="close" data-i18n-aria-label="p.close" data-i18n-title="p.close">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </header>
+
+          <div id="filter-tabs" role="tablist">
+            <button type="button" role="tab" data-filter="active"><span data-i18n="p.tab.active">Active</span> <span class="tab-count"></span></button>
+            <button type="button" role="tab" data-filter="all"><span data-i18n="p.tab.all">All commands</span> <span class="tab-count"></span></button>
+            <button type="button" role="tab" data-filter="browser"><span data-i18n="p.tab.browser">Browser</span> <span class="tab-count"></span></button>
+          </div>
+
+          <div id="commands-list"></div>
+
+          <footer id="panel-footer">
+            <p id="status" aria-live="polite"></p>
+            <div class="more-menu">
+              <button type="button" id="more-button" aria-haspopup="menu" aria-expanded="false" data-i18n-title="p.more" data-i18n-aria-label="p.more">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <circle cx="5.5" cy="12" r="1.6" fill="currentColor" />
+                  <circle cx="12" cy="12" r="1.6" fill="currentColor" />
+                  <circle cx="18.5" cy="12" r="1.6" fill="currentColor" />
+                </svg>
+              </button>
+              <div id="more-items" role="menu" hidden>
+                <button type="button" role="menuitem" id="export-keys" data-i18n="p.export">Export shortcuts</button>
+                <button type="button" role="menuitem" id="import-keys" data-i18n="p.import">Import shortcuts</button>
+                <button type="button" role="menuitem" id="reset-keys" data-i18n="p.reset">Reset to defaults</button>
+              </div>
+            </div>
+          </footer>
+        </section>
+      </div>
+    </div>
+
+    <template id="group-template">
+      <section class="group">
+        <h2 class="group-title"></h2>
+        <ul class="rows"></ul>
+      </section>
+    </template>
+
+    <template id="row-template">
+      <li class="row">
+        <div class="row-text">
+          <span class="desc"></span>
+          <span class="options"></span>
+        </div>
+        <div class="row-keys"></div>
+      </li>
+    </template>
+  </body>
+</html>

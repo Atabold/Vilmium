@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Vilmium settings</title>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" type="text/css" href="../content_scripts/vimium.css" />
+    <link rel="stylesheet" type="text/css" href="ui_tokens.css" />
+    <link rel="stylesheet" type="text/css" href="options.css">
+    <script src="options.js" type="module"></script>
+  </head>
+
+  <!-- Text comes from i18n/<language>.json through the data-i18n attributes. -->
+  <body class="vimium-body">
+    <div id="page">
+    <!-- Jumps to a section; the one in view is marked (see initSectionNav in options.js). -->
+    <nav id="section-nav">
+      <a href="#sec-appearance" data-i18n="o.sec.appearance">Appearance</a>
+      <a href="#sec-general" data-i18n="o.sec.general">General</a>
+      <a href="#sec-advanced" data-i18n="o.sec.advanced">Advanced</a>
+      <a href="#sec-backup" data-i18n="o.sec.backup">Backup and restore</a>
+      <a href="#sec-updates" data-i18n="o.sec.updates">Updates</a>
+    </nav>
+    <div id="wrapper">
+      <header id="page-header">
+        <h1 data-i18n="o.title">Vilmium settings</h1>
+        <p data-i18n="o.subtitle">Settings stay in this browser profile.</p>
+      </header>
+      <input type="hidden" name="settingsVersion" />
+
+      <div id="settings-grid-container">
+        <header class="section-header" id="sec-appearance" data-i18n="o.sec.appearance">Appearance</header>
+
+        <!-- Appearance: the choices on one side, a live preview on the other. Everything here is
+             previewed as you click and saved with the Save button, like the rest of the page. -->
+        <div id="appearance">
+          <div id="appearance-fields">
+            <div class="field">
+              <h2 id="lbl-uiTheme" data-i18n="p.theme">Theme</h2>
+              <div class="segmented-field" role="radiogroup" aria-labelledby="lbl-uiTheme">
+                <input id="uiThemeSystem" type="radio" name="uiTheme" value="system" />
+                <label for="uiThemeSystem" data-i18n="p.theme.system">System</label>
+                <input id="uiThemeLight" type="radio" name="uiTheme" value="light" />
+                <label for="uiThemeLight" data-i18n="p.theme.light">Light</label>
+                <input id="uiThemeDark" type="radio" name="uiTheme" value="dark" />
+                <label for="uiThemeDark" data-i18n="p.theme.dark">Dark</label>
+              </div>
+              <p class="field-help" data-i18n="o.theme.help"></p>
+            </div>
+
+            <div class="field">
+              <h2 data-i18n="o.accent">Accent color</h2>
+              <div class="accent-field">
+                <div id="accent-presets"></div>
+                <label class="accent-custom" data-i18n-title="p.accent.custom">
+                  <input type="color" name="uiAccent" data-i18n-aria-label="p.accent.custom" />
+                  <span data-i18n="o.accent.custom">Custom</span>
+                </label>
+              </div>
+              <p class="field-help" data-i18n="o.accent.help"></p>
+            </div>
+
+            <div class="field">
+              <h2 id="lbl-uiCorners" data-i18n="o.corners">Corners</h2>
+              <div class="segmented-field" role="radiogroup" aria-labelledby="lbl-uiCorners">
+                <input id="uiCorners-round" type="radio" name="uiCorners" value="round" />
+                <label for="uiCorners-round" data-i18n="o.corners.round">Round</label>
+                <input id="uiCorners-soft" type="radio" name="uiCorners" value="soft" />
+                <label for="uiCorners-soft" data-i18n="o.corners.soft">Soft</label>
+                <input id="uiCorners-sharp" type="radio" name="uiCorners" value="sharp" />
+                <label for="uiCorners-sharp" data-i18n="o.corners.sharp">Sharp</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <h2 id="lbl-uiFont" data-i18n="o.font">Typeface</h2>
+              <div class="segmented-field" role="radiogroup" aria-labelledby="lbl-uiFont">
+                <input id="uiFont-system" type="radio" name="uiFont" value="system" />
+                <label for="uiFont-system" data-i18n="p.theme.system">System</label>
+                <input id="uiFont-mono" type="radio" name="uiFont" value="mono" />
+                <label for="uiFont-mono" data-i18n="o.font.mono">Monospace</label>
+                <input id="uiFont-serif" type="radio" name="uiFont" value="serif" />
+                <label for="uiFont-serif" data-i18n="o.font.serif">Serif</label>
+              </div>
+              <p class="field-help" data-i18n="o.font.help">Only fonts already on your computer are used. Nothing is downloaded.</p>
+            </div>
+
+            <div class="field">
+              <h2 id="lbl-uiScale" data-i18n="o.scale">Size</h2>
+              <div class="segmented-field" role="radiogroup" aria-labelledby="lbl-uiScale">
+                <input id="uiScale-small" type="radio" name="uiScale" value="small" />
+                <label for="uiScale-small" data-i18n="o.size.small">Small</label>
+                <input id="uiScale-medium" type="radio" name="uiScale" value="medium" />
+                <label for="uiScale-medium" data-i18n="o.size.medium">Medium</label>
+                <input id="uiScale-large" type="radio" name="uiScale" value="large" />
+                <label for="uiScale-large" data-i18n="o.size.large">Large</label>
+              </div>
+              <p class="field-help" data-i18n="o.scale.help">Size of the shortcut panel, the search bar and the status bubble.</p>
+            </div>
+
+            <div class="field">
+              <h2 id="lbl-hintStyle" data-i18n="o.hintStyle">Link hints</h2>
+              <div class="segmented-field" role="radiogroup" aria-labelledby="lbl-hintStyle">
+                <input id="hintStyle-keycap" type="radio" name="hintStyle" value="keycap" />
+                <label for="hintStyle-keycap" data-i18n="o.hintStyle.keycap">Keycap</label>
+                <input id="hintStyle-solid" type="radio" name="hintStyle" value="solid" />
+                <label for="hintStyle-solid" data-i18n="o.hintStyle.solid">Solid</label>
+                <input id="hintStyle-outline" type="radio" name="hintStyle" value="outline" />
+                <label for="hintStyle-outline" data-i18n="o.hintStyle.outline">Outline</label>
+                <input id="hintStyle-classic" type="radio" name="hintStyle" value="classic" />
+                <label for="hintStyle-classic" data-i18n="o.hintStyle.classic">Classic</label>
+              </div>
+              <p class="field-help" data-i18n="o.hintStyle.help">Classic is the yellow of the original Vimium; the others use your accent color.</p>
+            </div>
+
+            <div class="field">
+              <h2 id="lbl-hintSize" data-i18n="o.hintSize">Link hint size</h2>
+              <div class="segmented-field" role="radiogroup" aria-labelledby="lbl-hintSize">
+                <input id="hintSize-small" type="radio" name="hintSize" value="small" />
+                <label for="hintSize-small" data-i18n="o.size.small">Small</label>
+                <input id="hintSize-medium" type="radio" name="hintSize" value="medium" />
+                <label for="hintSize-medium" data-i18n="o.size.medium">Medium</label>
+                <input id="hintSize-large" type="radio" name="hintSize" value="large" />
+                <label for="hintSize-large" data-i18n="o.size.large">Large</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <h2 id="lbl-vomnibarPosition" data-i18n="o.vomnibarPos">Search bar position</h2>
+              <div class="segmented-field" role="radiogroup" aria-labelledby="lbl-vomnibarPosition">
+                <input id="vomnibarPosition-top" type="radio" name="vomnibarPosition" value="top" />
+                <label for="vomnibarPosition-top" data-i18n="o.pos.top">Top</label>
+                <input id="vomnibarPosition-center" type="radio" name="vomnibarPosition" value="center" />
+                <label for="vomnibarPosition-center" data-i18n="o.pos.center">Center</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <h2 id="lbl-hudPosition" data-i18n="o.hudPos">Status bubble position</h2>
+              <div class="segmented-field" role="radiogroup" aria-labelledby="lbl-hudPosition">
+                <input id="hudPosition-left" type="radio" name="hudPosition" value="left" />
+                <label for="hudPosition-left" data-i18n="o.pos.left">Left</label>
+                <input id="hudPosition-center" type="radio" name="hudPosition" value="center" />
+                <label for="hudPosition-center" data-i18n="o.pos.center">Center</label>
+                <input id="hudPosition-right" type="radio" name="hudPosition" value="right" />
+                <label for="hudPosition-right" data-i18n="o.pos.right">Right</label>
+              </div>
+              <p class="field-help" data-i18n="o.hudPos.help">The bottom corner used by status messages and the find bar.</p>
+            </div>
+
+            <div class="field">
+              <h2 data-i18n="lang.label">Language</h2>
+              <div class="select-field">
+                <span class="select-wrap language">
+                  <svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9M12 3C9.4 5.6 8.1 8.6 8.1 12s1.3 6.4 3.9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                  <select name="uiLanguage" data-i18n-aria-label="lang.label"></select>
+                </span>
+              </div>
+              <p class="field-help" data-i18n="o.language.help"></p>
+            </div>
+
+            <div class="field">
+              <h2 data-i18n="o.trigger">Open the shortcut panel with</h2>
+              <div class="select-field">
+                <span class="select-wrap">
+                  <select name="shortcutPanel_trigger" data-i18n-aria-label="o.trigger"></select>
+                </span>
+                <button type="button" id="trigger-reset" class="text-button" data-i18n="p.trigger.reset">Reset</button>
+              </div>
+              <p class="field-help" data-i18n="o.trigger.help"></p>
+            </div>
+
+            <div class="field">
+              <button type="button" id="appearance-reset" data-i18n="o.appearance.reset">Reset appearance</button>
+            </div>
+          </div>
+
+          <!-- A small stand-in for a web page: the search bar, three link hints, the status bubble
+               and a few keycaps, drawn with the same styles as the real ones. -->
+          <aside id="preview" aria-hidden="true">
+            <div class="preview-title" data-i18n="o.preview">Preview</div>
+            <div id="preview-stage">
+              <div class="pv-bar pv-ui">
+                <svg viewBox="0 0 24 24" width="13" height="13">
+                  <circle cx="10.5" cy="10.5" r="6.75" fill="none" stroke="currentColor" stroke-width="2" />
+                  <path d="M15.6 15.6 L20.5 20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span data-i18n="v.omni">Search or enter address</span>
+              </div>
+              <div class="pv-page vimium-hint-preview" id="preview-hints">
+                <div class="pv-line" style="width: 84%"></div>
+                <div class="pv-line" style="width: 66%"></div>
+                <div class="pv-line" style="width: 92%"></div>
+                <div class="pv-line" style="width: 54%"></div>
+                <div class="internal-vimium-hint-marker vimiumHintMarker"><span>A</span></div>
+                <div class="internal-vimium-hint-marker vimiumHintMarker"><span class="matchingCharacter">S</span><span>D</span></div>
+                <div class="internal-vimium-hint-marker vimiumHintMarker"><span>F</span></div>
+              </div>
+              <div class="pv-hud-row">
+                <div class="pv-hud pv-ui"><span data-i18n="hud.openCurrent">Open link in current tab</span></div>
+              </div>
+            </div>
+            <div id="preview-keys"></div>
+          </aside>
+        </div>
+
+        <header class="section-header" id="sec-general" data-i18n="o.sec.general">General</header>
+
+        <h2 data-i18n="o.exclusions">Excluded URLs and keys</h2>
+        <div>
+          <div id="exclusion-scroll-box">
+            <table id="exclusion-rules">
+              <tr>
+                <td><span class="exclusion-header-text" data-i18n="o.exclusions.patterns">Patterns</span></td>
+                <td><span class="exclusion-header-text" data-i18n="o.exclusions.keys">Keys to exclude</span></td>
+              </tr>
+            </table>
+          </div>
+          <button id="exclusion-add-button" data-i18n="o.exclusions.add">Add rule</button>
+        </div>
+        <div class="example" data-i18n-html="o.exclusions.help"></div>
+
+        <h2 data-i18n="o.keyMappings">Key mappings</h2>
+        <textarea name="keyMappings" type="text" spellcheck="false"></textarea>
+        <div class="example">
+          <span data-i18n="o.keyMappings.help"></span><br>
+          <br>
+          <span data-i18n="o.keyMappings.syntax">Example syntax:</span><br>
+          <pre
+            id="exampleKeyMapping"
+          >
+map j scrollDown
+map z2 setZoom level=2
+unmap j
+unmapAll
+" this is a comment
+# this is also a comment</pre>
+          <a href="/pages/command_listing.html" target="_blank" data-i18n="o.keyMappings.all">See all available commands</a>
+        </div>
+
+        <h2 data-i18n="o.search">Custom search engines</h2>
+        <textarea name="searchEngines" spellcheck="false"></textarea>
+        <div class="example">
+          <span data-i18n="o.search.help"></span><br>
+          <pre>
+a: https://a.example/?q=%s
+b: https://b.example/?q=%s description
+" this is a comment
+# this is also a comment</pre>
+          <span data-i18n-html="o.search.help2"></span>
+        </div>
+
+        <h2 data-i18n="o.newTab">New tab URL</h2>
+        <div id="new-tab-url-container">
+          <input
+            id="vimiumNewTabPage"
+            style="display: none"
+            type="radio"
+            name="newTabDestination"
+            value="vimiumNewTabPage"
+          />
+          <label for="vimiumNewTabPage" style="display: none" data-i18n="o.newTab.vimium">Vilmium blank new tab page</label>
+          <div id="openVomnibarContainer">
+            <input id="openVomnibarOnNewTabPage" type="checkbox" name="openVomnibarOnNewTabPage">
+            <label for="openVomnibarOnNewTabPage" data-i18n="o.newTab.vomnibar">Open the Vomnibar when the page loads</label>
+          </div>
+          <input
+            id="browserNewTabPage"
+            type="radio"
+            name="newTabDestination"
+            value="browserNewTabPage"
+          />
+          <label for="browserNewTabPage" data-i18n="o.newTab.browser">Browser's default new tab page</label>
+          <input id="customUrl" type="radio" name="newTabDestination" value="customUrl" />
+          <label for="customUrl" data-i18n="o.newTab.custom">Custom URL</label>
+          <input type="text" name="newTabCustomUrl" style="display: none" />
+        </div>
+        <div class="example" data-i18n="o.newTab.help"></div>
+
+        <header class="section-header" id="sec-advanced" data-i18n="o.sec.advanced">Advanced</header>
+
+        <h2 data-i18n="o.scrollStep">Scroll step size</h2>
+        <span>
+          <input name="scrollStepSize" type="number" />px
+        </span>
+        <div class="example" data-i18n="o.scrollStep.help"></div>
+
+        <div id="link-hint-characters-container">
+          <h2 data-i18n="o.hintChars">Characters used for link hints</h2>
+          <div class="link-hint-characters-field">
+            <input name="linkHintCharacters" type="text" />
+            <div class="example reset-link"><a href="#" data-i18n="o.reset">Reset</a></div>
+          </div>
+          <div class="example" data-i18n="o.hintChars.help"></div>
+        </div>
+
+        <div id="link-hint-numbers-container">
+          <h2 data-i18n="o.hintNumbers">Numbers used for link hints</h2>
+          <div class="link-hint-characters-field">
+            <input name="linkHintNumbers" type="text" />
+            <div class="example reset-link"><a href="#" data-i18n="o.reset">Reset</a></div>
+          </div>
+          <div class="example" data-i18n="o.hintChars.help"></div>
+        </div>
+
+        <div class="spacer"></div>
+        <label class="boolean-label">
+          <input name="smoothScroll" type="checkbox" />
+          <span data-i18n="o.smoothScroll">Use smooth scrolling</span></label>
+        <div class="example"></div>
+
+        <h2></h2>
+        <label class="boolean-label">
+          <input name="filterLinkHints" type="checkbox" />
+          <span data-i18n="o.filterHints"></span>
+        </label>
+        <div class="example" data-i18n="o.filterHints.help"></div>
+
+        <div id="wait-for-enter">
+          <h2></h2>
+          <label class="boolean-label">
+            <input name="waitForEnterForFilteredHints" type="checkbox" />
+            <span data-i18n="o.waitEnter"></span>
+          </label>
+          <div class="example" data-i18n="o.waitEnter.help"></div>
+        </div>
+
+        <h2></h2>
+        <label class="boolean-label">
+          <input name="grabBackFocus" type="checkbox" />
+          <span data-i18n="o.grabFocus"></span>
+        </label>
+        <div class="example" data-i18n="o.grabFocus.help"></div>
+
+        <h2></h2>
+        <label class="boolean-label">
+          <input name="hideHud" type="checkbox" />
+          <span data-i18n="o.hideHud"></span>
+        </label>
+        <div class="example" data-i18n="o.hideHud.help"></div>
+
+        <h2></h2>
+        <label class="boolean-label">
+          <input name="hideUpdateNotifications" type="checkbox" />
+          <span data-i18n="o.hideUpdates"></span>
+        </label>
+        <div class="example" data-i18n="o.hideUpdates.help"></div>
+
+        <h2></h2>
+        <label class="boolean-label">
+          <input name="regexFindMode" type="checkbox" />
+          <span data-i18n="o.regex"></span>
+        </label>
+        <div class="example" data-i18n-html="o.regex.help"></div>
+
+        <h2></h2>
+        <label class="boolean-label">
+          <input name="ignoreKeyboardLayout" type="checkbox" />
+          <span data-i18n="o.ignoreLayout"></span>
+        </label>
+        <div class="example" data-i18n="o.ignoreLayout.help"></div>
+
+        <h2 data-i18n="o.prevPatterns">Previous patterns</h2>
+        <div>
+          <input name="previousPatterns" type="text" />
+          <div class="example reset-link"><a href="#" data-i18n="o.reset">Reset</a></div>
+        </div>
+        <div class="example" data-i18n="o.prevPatterns.help"></div>
+
+        <h2 data-i18n="o.nextPatterns">Next patterns</h2>
+        <div>
+          <input name="nextPatterns" type="text" />
+          <div class="example reset-link"><a href="#" data-i18n="o.reset">Reset</a></div>
+        </div>
+        <div class="example" data-i18n="o.nextPatterns.help"></div>
+
+        <h2 data-i18n="o.css">CSS for Vilmium UI</h2>
+        <div>
+          <textarea
+            name="userDefinedLinkHintCss"
+            class="code"
+            type="text"
+            spellcheck="false"
+          ></textarea>
+          <div class="example reset-link"><a href="#" data-i18n="o.reset">Reset</a></div>
+        </div>
+        <div class="example" data-i18n="o.css.help"></div>
+
+        <header class="section-header" id="sec-backup" data-i18n="o.sec.backup">Backup and restore</header>
+
+        <h2 data-i18n="o.backup">Backup</h2>
+        <a id="download-backup" download="vimium-options.json" href="#" data-i18n="o.backup.download">Download backup</a>
+        <div class="example" data-i18n="o.backup.help"></div>
+
+        <h2 data-i18n="o.restore">Restore</h2>
+        <input id="upload-backup" type="file" accept=".json" />
+        <div class="example" data-i18n="o.restore.help"></div>
+
+        <h2 data-i18n="o.shortcuts">Shortcuts only</h2>
+        <div class="button-row">
+          <button type="button" id="export-shortcuts" data-i18n="p.export">Export shortcuts</button>
+          <button type="button" id="import-shortcuts" data-i18n="p.import">Import shortcuts</button>
+          <span id="shortcuts-file-status" class="inline-status"></span>
+        </div>
+        <div class="example" data-i18n="o.shortcuts.help"></div>
+
+        <header class="section-header" id="sec-updates" data-i18n="o.sec.updates">Updates</header>
+
+        <h2 id="installed-version"></h2>
+        <div class="button-row">
+          <button type="button" id="check-updates" data-i18n="o.updates.check">Check for updates</button>
+          <span id="update-status" class="inline-status"></span>
+        </div>
+        <div class="example" data-i18n="o.updates.help"></div>
+
+        <h2></h2>
+        <label class="boolean-label">
+          <input disabled name="updateCheck_auto" type="checkbox" />
+          <span data-i18n="o.updates.auto"></span>
+        </label>
+        <div class="example" data-i18n="o.updates.how"></div>
+      </div>
+
+      <footer>
+        <div id="footer-page">
+        <div></div>
+        <div id="footer-content">
+          <div id="footer-help-text">
+            <span id="footer-trigger"></span>
+            <br>
+            <span id="footer-save"></span>
+          </div>
+          <div id="footer-save-options">
+            <button id="save" disabled="disabled" data-i18n="o.save.none">No changes</button>
+          </div>
+        </div>
+        </div>
+      </footer>
+    </div>
+    </div>
+
+    <template id="exclusion-rule-template">
+      <tr class="rule">
+        <td>
+          <input type="text" name="pattern" spellcheck="false" data-i18n-placeholder="o.exclusions.patternPlaceholder" />
+        </td>
+        <td>
+          <input type="text" name="passKeys" spellcheck="false" data-i18n-placeholder="o.exclusions.all" />
+        </td>
+        <td>
+          <input type="button" class="remove" value="&#x2716;" />
+        </td>
+      </tr>
+    </template>
+  </body>
+</html>

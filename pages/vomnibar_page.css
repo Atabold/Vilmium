@@ -1,0 +1,318 @@
+/*
+ * The Vomnibar: a pill-shaped search bar with a results card underneath. Colors and shapes come from
+ * ui_tokens.css. The iframe leaves 24px around the bar so its shadow isn't clipped.
+ */
+
+html,
+body {
+  margin: 0;
+  background: transparent;
+}
+
+#vomnibar {
+  display: block;
+  position: fixed;
+  top: 24px;
+  left: 50px;
+  right: 50px;
+  font-family: var(--font-ui);
+  color: var(--text);
+  text-align: left;
+  /* One less than hint markers and the shortcut panel (see ../content_scripts/vimium.css). */
+  z-index: 2139999999;
+}
+
+/* The search bar */
+
+#vomnibar-search-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 18px 0 20px;
+  box-sizing: border-box;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 1px 2px var(--shadow-color-near), 0 6px 20px var(--shadow-color);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+#vomnibar-search-area:focus-within {
+  border-color: var(--accent-line);
+  box-shadow: 0 1px 2px var(--shadow-color-near), 0 6px 20px var(--shadow-color),
+    0 0 0 4px var(--accent-softer);
+}
+
+.search-icon {
+  flex: none;
+  color: var(--text-3);
+}
+
+#vomnibar input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: 400 var(--text-lg) / 1.2 var(--font-ui);
+  caret-color: var(--accent);
+}
+
+#vomnibar input::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+
+#vomnibar input::selection {
+  background-color: var(--accent-soft);
+  color: var(--text);
+}
+
+#vomnibar-tag {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--field);
+  color: var(--text-2);
+  font: 500 var(--text-xs) / 1.3 var(--font-ui);
+}
+
+#vomnibar-tag[hidden] {
+  display: none;
+}
+
+/* The results card */
+
+#vomnibar ul {
+  list-style: none;
+  display: none;
+  margin: 10px 0 40px;
+  padding: 6px;
+  max-height: calc(100vh - 54px - 74px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px var(--shadow-color-near), 0 10px 28px var(--shadow-color);
+  scrollbar-width: thin;
+}
+
+#vomnibar li {
+  position: relative;
+  display: list-item;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-row);
+  font-size: var(--text-md);
+  line-height: 1.35;
+}
+
+#vomnibar li + li {
+  margin-top: 1px;
+}
+
+#vomnibar li .top-half {
+  min-height: 24px;
+}
+
+#vomnibar li .top-half,
+#vomnibar li .bottom-half {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#vomnibar li .bottom-half {
+  margin-top: 2px;
+  font-size: var(--text-sm);
+}
+
+#vomnibar li .icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 3px;
+}
+
+#vomnibar li .source {
+  flex: none;
+  color: var(--text-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+/* The source label ("history", "bookmark", "tab") sits in a soft tag of fixed width, so titles
+   and URLs line up. */
+#vomnibar li .top-half > .source:nth-of-type(2) {
+  width: 66px;
+  box-sizing: border-box;
+  padding: 2px 0;
+  text-align: center;
+  border-radius: var(--radius-pill);
+  background: var(--field);
+}
+
+#vomnibar li .bottom-half {
+  padding-left: 74px;
+}
+
+/* Tab favicons sit in the gutter so the URL lines up with the title. */
+#vomnibar li .bottom-half .icon {
+  margin-left: -24px;
+}
+
+#vomnibar li.selected .top-half > .source:nth-of-type(2) {
+  background: var(--surface);
+}
+
+#vomnibar li .relevancy {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-3);
+}
+
+#vomnibar li .title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+
+#vomnibar li em {
+  font-style: normal;
+  color: var(--text-2);
+}
+
+#vomnibar li .url {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-3);
+}
+
+#vomnibar li .match {
+  font-weight: 650;
+  color: var(--text);
+}
+
+#vomnibar li .url .match {
+  color: var(--accent-text);
+}
+
+/* Command suggestions show their keys at the right end of the row. */
+#vomnibar li .command-keys {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 8px;
+  padding-left: 12px;
+  flex: none;
+}
+
+#vomnibar li.selected {
+  background-color: var(--accent-soft);
+}
+
+#vomnibar li.selected::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.no-insert-text {
+  visibility: hidden;
+}
+
+/* The hooked arrow marks suggestions that insert text; hide its reserved space when unused. */
+#vomnibar li .source.no-insert-text {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #vomnibar ul {
+    animation: vomnibar-drop 120ms ease-out;
+  }
+}
+
+@keyframes vomnibar-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+#vomnibar-clear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-icon);
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+#vomnibar-clear:hover {
+  background: color-mix(in srgb, var(--text) 18%, transparent);
+  color: var(--text);
+}
+
+#vomnibar-clear[hidden] {
+  display: none;
+}
+
+/* Right-to-left languages: the URL column gutter and the selection bar swap sides. */
+:root[dir="rtl"] #vomnibar li .bottom-half {
+  padding-left: 0;
+  padding-right: 74px;
+}
+
+:root[dir="rtl"] #vomnibar li .bottom-half .icon {
+  margin-left: 0;
+  margin-right: -24px;
+}
+
+:root[dir="rtl"] #vomnibar li.selected::before {
+  left: auto;
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+:root[dir="rtl"] #vomnibar li .command-keys {
+  margin-left: 0;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 12px;
+}
+
+#vomnibar .keycombo,
+#vomnibar li .url {
+  direction: ltr;
+}
+
+/* uiScale (see lib/theme.js). */
+:root[data-vimium-scale="small"] {
+  zoom: 0.9;
+}
+
+:root[data-vimium-scale="large"] {
+  zoom: 1.14;
+}

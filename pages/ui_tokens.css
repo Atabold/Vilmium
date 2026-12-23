@@ -1,0 +1,162 @@
+/*
+ * Design tokens shared by Vimium's UI pages: Vomnibar, HUD, shortcut panel, options, toolbar popup.
+ *
+ * Colors use light-dark(): the theme is chosen by setting `color-scheme` on the root element
+ * (lib/theme.js does this from the uiTheme setting). "light dark" follows the OS.
+ * The accent comes from the uiAccent setting via --vimium-accent / --vimium-on-accent.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Type: the system UI face. Segoe UI Variable on Windows 11, Segoe UI on Windows 10. */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo,
+    "DejaVu Sans Mono", monospace;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
+    "Times New Roman", serif;
+
+  --text-xs: 11.5px;
+  --text-sm: 12.5px;
+  --text-md: 14px;
+  --text-lg: 17px;
+  --text-xl: 24px;
+
+  /* Accent */
+  --accent: var(--vimium-accent, #7c5cff);
+  --on-accent: var(--vimium-on-accent, #ffffff);
+  --accent-soft: color-mix(in srgb, var(--accent) 13%, transparent);
+  --accent-softer: color-mix(in srgb, var(--accent) 7%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 55%, transparent);
+  --accent-text: color-mix(in srgb, var(--accent) 78%, light-dark(#000000, #ffffff));
+
+  /* Neutrals, tinted very slightly toward violet like the reference (light, then dark). */
+  --surface: light-dark(#ffffff, #27262f);
+  --surface-raised: light-dark(#ffffff, #2d2c37);
+  --surface-sunken: light-dark(#f4f4f7, #1f1e26);
+  --field: light-dark(#f2f2f5, #34333f);
+  --field-hover: light-dark(#ebebf0, #3b3a47);
+  /* The selected option of a segmented control. */
+  --segment-on: light-dark(#ffffff, #42414f);
+  --line: light-dark(#e5e5eb, #3a3946);
+  --line-strong: light-dark(#d4d4dc, #4a4957);
+  --text: light-dark(#1c1b22, #ecebf3);
+  --text-2: light-dark(#5b5a68, #b3b2c2);
+  --text-3: light-dark(#8d8c9a, #868597);
+  --danger: light-dark(#c8364b, #ff7a8c);
+
+  /* Keycaps */
+  --key-bg: light-dark(#ffffff, #3a3946);
+  --key-line: light-dark(#d6d6de, #4d4c5b);
+  --key-shadow: light-dark(#c9c9d3, #1b1a22);
+  --key-text: light-dark(#2a2933, #ecebf3);
+
+  /* Depth */
+  --shadow-color: light-dark(rgba(24, 20, 48, 0.14), rgba(0, 0, 0, 0.42));
+  --shadow-color-near: light-dark(rgba(24, 20, 48, 0.08), rgba(0, 0, 0, 0.35));
+  --shadow-float: 0 1px 2px var(--shadow-color-near), 0 10px 32px var(--shadow-color);
+  --shadow-bar: 0 1px 2px var(--shadow-color-near), 0 6px 22px var(--shadow-color);
+
+  /* Shape: one radius per level of hierarchy. The uiCorners setting swaps the whole set (below). */
+  --radius-pill: 999px;
+  --radius-card: 18px;
+  --radius-panel: 12px;
+  --radius-row: 10px;
+  --radius-control: 9px;
+  --radius-key: 6px;
+  --radius-key-big: 10px;
+  --radius-icon: 50%;
+
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent-line);
+}
+
+/*
+ * Personal choices from the options page (lib/theme.js writes them as data-vimium-* attributes on
+ * the root element). The defaults are the values above.
+ */
+
+/* uiCorners */
+:root[data-vimium-corners="soft"] {
+  --radius-pill: 10px;
+  --radius-card: 12px;
+  --radius-panel: 10px;
+  --radius-row: 8px;
+  --radius-control: 7px;
+  --radius-key: 5px;
+  --radius-key-big: 8px;
+  --radius-icon: 8px;
+}
+
+:root[data-vimium-corners="sharp"] {
+  --radius-pill: 3px;
+  --radius-card: 4px;
+  --radius-panel: 3px;
+  --radius-row: 3px;
+  --radius-control: 2px;
+  --radius-key: 2px;
+  --radius-key-big: 3px;
+  --radius-icon: 3px;
+}
+
+/* uiFont: only typefaces that ship with the operating system. Nothing is downloaded. */
+:root[data-vimium-font="mono"] {
+  --font-ui: var(--font-mono);
+  --font-display: var(--font-mono);
+}
+
+:root[data-vimium-font="serif"] {
+  --font-ui: var(--font-serif);
+  --font-display: var(--font-serif);
+}
+
+/* Keycaps, used for every key binding Vimium shows (lib/key_display.js builds the markup). */
+.keycombo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.keystroke {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+kbd.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-key);
+  border: 1px solid var(--key-line);
+  box-shadow: 0 1px 0 var(--key-shadow);
+  background: var(--key-bg);
+  color: var(--key-text);
+  font: 600 var(--text-xs) / 1 var(--font-ui);
+  letter-spacing: 0.01em;
+}
+
+/* Thin scrollbars wherever Vimium's UI scrolls. */
+textarea,
+ul,
+#commands-list {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,144 @@
+/*
+ * The HUD: a small floating pill in the bottom-right corner that shows Vimium's current mode, and
+ * becomes the find bar in find mode. Colors and shapes come from ui_tokens.css.
+ */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+}
+
+#hud-container {
+  position: fixed;
+  left: 24px;
+  right: 20px;
+  bottom: 22px;
+  display: flex;
+  justify-content: flex-end;
+  font-family: var(--font-ui);
+  z-index: 2147483647;
+}
+
+#search-area {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 100%;
+  min-width: 0;
+}
+
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 40px;
+  padding: 0 18px 0 15px;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 1px 2px var(--shadow-color-near), 0 4px 14px var(--shadow-color);
+  color: var(--text);
+  font: 500 13.5px / 1 var(--font-ui);
+  outline: none;
+}
+
+/* Status messages get a small accent dot. */
+#hud:not(.hud-find)::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Find mode: the pill becomes a full-width search bar. */
+#search-area:has(#hud.hud-find) {
+  width: 100%;
+}
+
+#hud.hud-find {
+  width: 100%;
+  padding: 0 16px;
+  border-color: var(--accent-line);
+  box-shadow: 0 1px 2px var(--shadow-color-near), 0 4px 14px var(--shadow-color),
+    0 0 0 4px var(--accent-softer);
+  cursor: text;
+}
+
+span#hud-find-input,
+span#hud-match-count {
+  display: inline;
+  outline: none;
+  white-space: nowrap;
+  overflow-y: hidden;
+}
+
+span#hud-find-input {
+  flex: 1;
+  min-width: 0;
+  overflow-x: hidden;
+  font-weight: 400;
+  font-size: var(--text-md);
+  caret-color: var(--accent);
+}
+
+span#hud-find-input:before {
+  content: "/";
+  margin-right: 8px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+span#hud-match-count {
+  flex: none;
+  float: none !important;
+  color: var(--text-3);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+span#hud-find-input br {
+  display: none;
+}
+
+span#hud-find-input * {
+  display: inline;
+  white-space: nowrap;
+}
+
+/* uiScale (see lib/theme.js). */
+:root[data-vimium-scale="small"] {
+  zoom: 0.9;
+}
+
+:root[data-vimium-scale="large"] {
+  zoom: 1.14;
+}
+
+/* hudPosition. The find bar always spans the frame. */
+:root[data-vimium-hud="left"] #hud-container {
+  left: 20px;
+  right: 24px;
+  justify-content: flex-start;
+}
+
+:root[data-vimium-hud="left"] #search-area {
+  justify-content: flex-start;
+}
+
+:root[data-vimium-hud="center"] #hud-container {
+  left: 20px;
+  right: 20px;
+  justify-content: center;
+}
+
+:root[data-vimium-hud="center"] #search-area {
+  justify-content: center;
+}

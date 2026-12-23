@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" type="text/css" href="../content_scripts/vimium.css">
+    <link rel="stylesheet" type="text/css" href="ui_tokens.css">
+    <link rel="stylesheet" type="text/css" href="options.css">
+    <link rel="stylesheet" type="text/css" href="action.css">
+    <script src="action.js" type="module"></script>
+  </head>
+
+  <body class="vimium-body">
+    <div id="not-enabled-error" style="display: none">
+      <h1 data-i18n="a.notAllowed">Vilmium can't run on this page.</h1>
+      <p data-i18n="a.notAllowed.help"></p>
+    </div>
+
+    <div id="firefox-missing-permissions-error" style="display: none">
+      <h1>
+        Vilmium is missing the "all hosts" permission.
+      </h1>
+      <p>
+        Firefox requires users to manually grant this permission to extensions. You can enable it
+        via the button below:
+      </p>
+
+      <p>
+        <button id="grant-hosts-permission">Enable all hosts permission</button>
+      </p>
+
+      <p>
+        Or by navigating to:
+      </p>
+
+      <p>
+        about:addons > Vilmium > Manage (click the 3 dot menu) > Permissions > <br> Enable the
+        "Access your data for all websites" permission.
+      </p>
+      <p>
+        <a href="https://github.com/philc/vimium/wiki/Permissions">Upstream Vimium wiki</a> for more info about
+        this permission.
+      </p>
+    </div>
+
+    <div id="dialog-body">
+      <div>
+        <span id="how-many-enabled"></span>
+      </div>
+
+      <div id="add-first-rule-container">
+        <button id="add-first-rule" data-i18n="a.addFirstRule">Turn off Vilmium keys on this page</button>
+      </div>
+
+      <div id="exclusions-container" style="display: none">
+        <div id="exclusion-scroll-box">
+          <table id="exclusion-rules">
+            <thead>
+              <tr>
+                <td>
+                  <span class="exclusion-header-text" data-i18n="a.patternsHere">Patterns matching this page</span>
+                </td>
+                <td><span class="exclusion-header-text" data-i18n="o.exclusions.keys">Keys to exclude</span></td>
+              </tr>
+            </thead>
+          </table>
+        </div>
+
+        <button id="exclusion-add-button" data-i18n="o.exclusions.add">Add rule</button>
+      </div>
+    </div>
+
+    <footer>
+      <div class="options-message" data-i18n-html="a.seeAll"></div>
+      <div>
+        <button id="cancel" data-i18n="a.cancel">Cancel</button>
+        <button id="save" disabled="true" data-i18n="o.save.none">No changes</button>
+      </div>
+    </footer>
+
+    <template id="exclusion-rule-template">
+      <tr class="rule">
+        <td>
+          <input type="text" name="pattern" spellcheck="false" data-i18n-placeholder="o.exclusions.patternPlaceholder" />
+          <div class="validationMessage"></div>
+        </td>
+        <td>
+          <input type="text" name="passKeys" spellcheck="false" data-i18n-placeholder="o.exclusions.all" />
+        </td>
+        <td>
+          <input type="button" class="remove" value="&#x2716;" />
+        </td>
+      </tr>
+    </template>
+  </body>
+</html>

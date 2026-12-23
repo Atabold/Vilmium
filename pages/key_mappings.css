@@ -1,0 +1,25 @@
+/*
+ * Key bindings on the command listing page. The keycaps themselves are styled in ui_tokens.css.
+ */
+
+.key-bindings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-right: 4px;
+}
+
+.key-block {
+  display: inline-flex;
+}
+
+/* Commas are only for screen readers and copy-paste; the keycaps already separate bindings. */
+.comma {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
